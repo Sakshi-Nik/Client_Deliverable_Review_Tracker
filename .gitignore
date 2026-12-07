@@ -1,0 +1,32 @@
+
+# Node dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# SQLite temporary files
+database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Coverage reports
+coverage/

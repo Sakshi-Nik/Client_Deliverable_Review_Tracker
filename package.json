@@ -1,0 +1,28 @@
+
+{
+  "name": "client-deliverable-review-tracker",
+  "version": "1.0.0",
+  "description": "A web application to manage developer submissions and reviewer feedback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "fullstack",
+    "nodejs",
+    "express",
+    "sqlite",
+    "github-review"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

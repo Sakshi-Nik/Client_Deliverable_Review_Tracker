@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Deliverable Review Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>ReviewTracker</h2>
+            </div>
+
+            <p class="menu-heading">DASHBOARD</p>
+
+            <button class="sidebar-link active"
+                onclick="showSection('reviewer', this)">
+                <span>▦</span>
+                Reviewer Dashboard
+            </button>
+
+            <button class="sidebar-link"
+                onclick="showSection('developer', this)">
+                <span>⌨</span>
+                Developer Dashboard
+            </button>
+
+            <div class="sidebar-footer">
+                <p>Client Deliverable</p>
+                <p>Review Management</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <div class="top-header">
+
+                <div>
+                    <h2 id="pageTitle">Reviewer Dashboard</h2>
+                    <p>Manage project submissions and reviews.</p>
+                </div>
+
+                
+
+            </div>
+
+
+            <!-- REVIEWER DASHBOARD -->
+            <section id="reviewer" class="dashboard">
+
+                <!-- STATISTICS -->
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Total Submissions</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Approved</p>
+                        <h2 id="approvedCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Changes Requested</p>
+                        <h2 id="changesCount">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- REVIEWER TABLE -->
+                <div class="table-container">
+
+                    <div class="table-header">
+
+                        <div>
+                            <h3>Project Submissions</h3>
+                            <p>View and manage all developer projects.</p>
+                        </div>
+
+                        <div class="table-filters">
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search projects..."
+                                oninput="filterSubmissions()"
+                            >
+
+                            <select
+                                id="statusFilter"
+                                onchange="filterSubmissions()">
+
+                                <option value="All">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Changes Requested">
+                                    Changes Requested
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>GitHub Repository</th>
+                                    <th>Summary</th>
+                                    <th>Status</th>
+                                    <th>Review Feedback</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="submissionsTable">
+
+                                <tr>
+                                    <td colspan="6">
+                                        Loading submissions...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVELOPER DASHBOARD -->
+            <section id="developer" class="dashboard"
+                style="display: none;">
+
+                <!-- PROJECT SUBMISSION FORM -->
+                <div class="form-container">
+
+                    <h3>Submit New Project</h3>
+
+                    <p class="form-description">
+                        Enter your project details and GitHub repository.
+                    </p>
+
+                    <form id="submissionForm">
+
+                        <label for="projectTitle">
+                            Project Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectTitle"
+                            placeholder="Enter project title"
+                            required
+                        >
+
+                        <label for="githubUrl">
+                            GitHub Repository URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="githubUrl"
+                            placeholder="https://github.com/username/repository"
+                            required
+                        >
+
+                        <label for="summary">
+                            Project Summary
+                        </label>
+
+                        <textarea
+                            id="summary"
+                            placeholder="Describe your project"
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            Submit Project
+                        </button>
+
+                    </form>
+
+                    <p id="submissionMessage" role="status"></p>
+
+                </div>
+
+
+                <!-- DEVELOPER SUBMISSION HISTORY -->
+                <div class="table-container developer-history">
+
+                    <div class="table-header">
+
+                        <div>
+                            <h3>My Project Submissions</h3>
+
+                            <p>
+                                Track your projects and reviewer feedback.
+                            </p>
+                        </div>
+
+                        <button onclick="loadDeveloperSubmissions()">
+                            Refresh
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>GitHub Repository</th>
+                                    <th>Summary</th>
+                                    <th>Status</th>
+                                    <th>Reviewer Feedback</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="developerSubmissionsTable">
+
+                                <tr>
+                                    <td colspan="5">
+                                        Loading submissions...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
